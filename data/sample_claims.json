@@ -1,0 +1,44 @@
+[
+  {
+    "claim_id": "CLM-001",
+    "employee": {"id": "E101", "grade": "P4"},
+    "travel_window": {"from": "2026-08-03", "to": "2026-08-05"},
+    "expected_outcome_hint": "APPROVE",
+    "items": [
+      {"category": "flight", "amount": 8200, "date": "2026-08-03", "receipt": {"present": true, "vendor": "IndiGo", "date": "2026-08-03", "amount": 8200}},
+      {"category": "hotel", "amount": 6500, "date": "2026-08-03", "nights": 1, "receipt": {"present": true, "vendor": "Lemon Tree", "date": "2026-08-03", "amount": 6500}},
+      {"category": "meals", "amount": 1200, "date": "2026-08-04", "receipt": {"present": true, "vendor": "Barbeque Nation", "date": "2026-08-04", "amount": 1200}}
+    ]
+  },
+  {
+    "claim_id": "CLM-002",
+    "employee": {"id": "E102", "grade": "P2"},
+    "travel_window": {"from": "2026-08-10", "to": "2026-08-12"},
+    "expected_outcome_hint": "PARTIAL_APPROVE (hotel over P2 limit, laundry excluded)",
+    "items": [
+      {"category": "hotel", "amount": 5500, "date": "2026-08-10", "nights": 1, "receipt": {"present": true, "vendor": "Ibis", "date": "2026-08-10", "amount": 5500}},
+      {"category": "laundry", "amount": 400, "date": "2026-08-11", "receipt": {"present": true, "vendor": "Ibis", "date": "2026-08-11", "amount": 400}},
+      {"category": "meals", "amount": 700, "date": "2026-08-11", "receipt": {"present": true, "vendor": "Haldiram", "date": "2026-08-11", "amount": 700}}
+    ]
+  },
+  {
+    "claim_id": "CLM-003",
+    "employee": {"id": "E103", "grade": "P3"},
+    "travel_window": {"from": "2026-08-15", "to": "2026-08-16"},
+    "expected_outcome_hint": "REJECT (business class, no pre-approval; minibar)",
+    "items": [
+      {"category": "flight_business", "amount": 32000, "date": "2026-08-15", "receipt": {"present": true, "vendor": "Vistara", "date": "2026-08-15", "amount": 32000}},
+      {"category": "minibar", "amount": 900, "date": "2026-08-15", "receipt": {"present": true, "vendor": "Taj", "date": "2026-08-15", "amount": 900}}
+    ]
+  },
+  {
+    "claim_id": "CLM-004",
+    "employee": {"id": "E104", "grade": "P4"},
+    "travel_window": {"from": "2026-08-18", "to": "2026-08-20"},
+    "expected_outcome_hint": "MANUAL_REVIEW (missing receipt above 500; date outside window)",
+    "items": [
+      {"category": "taxi", "amount": 1100, "date": "2026-08-19", "receipt": {"present": false}},
+      {"category": "meals", "amount": 1400, "date": "2026-08-22", "receipt": {"present": true, "vendor": "Saravana Bhavan", "date": "2026-08-22", "amount": 1400}}
+    ]
+  }
+]
